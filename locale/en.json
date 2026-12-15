@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session Manager",
+    "description": "Adds a Session Manager button to the conversation header with a modern master-detail interface: storage breakdown bar, smart views (All / Cleanup / Archived / Subagents / Orphan Subagents / Unassigned), workspace navigation, multi-select batch deletion, sort by time or size, double-click rename, collapsible true subagent trees (without mis-nesting forks), one-click cleanup for empty/failed/orphan sessions, and cascade subagent deletion."
+  }
+}

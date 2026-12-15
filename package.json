@@ -1,0 +1,53 @@
+{
+  "name": "dsh-session-manager",
+  "version": "2.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FISH17254/dsh-session-manager.git"
+  },
+  "homepage": "https://github.com/FISH17254/dsh-session-manager#readme",
+  "description": "DeepSeek Harness (DSH) 现代双栏会话与工作区管理插件：左侧智能视图与工作区存储分布、右侧双行极简列表、子代理折叠树、多选批量删除、一键清理空对话/失败对话/孤儿子代理、删除父会话自动连带清理子代理。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "session-manager",
+    "workspace"
+  ],
+  "type": "module",
+  "main": "lib/host.js",
+  "exports": {
+    ".": "./lib/host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-workspace-controller"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

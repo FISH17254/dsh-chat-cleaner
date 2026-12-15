@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-session-manager
+      name: dsh-session-manager
+      inject: [webServer, workspaceRegistry]
