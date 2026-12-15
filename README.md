@@ -1,4 +1,4 @@
-# dsh-session-manager
+# dsh-chat-cleaner
 
 面向 **DeepSeek Harness (DSH)** 的现代双栏会话与工作区管理插件（v2.0.0）。
 
@@ -44,22 +44,28 @@
 
 ## 安装方式
 
-### 方式一：通过 DSH 插件管理器安装（推荐）
-
-从 [GitHub Releases](../../releases) 下载最新的 `dsh-session-manager-2.0.0.tgz`（或本地执行 `npm pack` 打包）：
-
-1. 打开 DeepSeek Harness，进入左侧 **Plugins** → **Add plugin**；
-2. 粘贴 `dsh-session-manager-2.0.0.tgz` 的绝对路径（或解压后的文件夹绝对路径）并确认安装；
-3. **完全退出并重启一次 DeepSeek Harness** 以加载 Host 端接口（仅刷新页面只会重载前端 UI）。
-
-### 方式二：手动安装到 `$DSH_HOME`
+### 方式一：通过 DSH CLI / npm 一键安装（推荐）
 
 ```bash
-# 1. 将本仓库放到 ~/.dsh/plugins/dsh-session-manager
+dsh plugin add dsh-chat-cleaner
+```
+
+### 方式二：通过 DSH 插件管理器安装 `.tgz`
+
+从 [GitHub Releases](../../releases) 下载最新的 `dsh-chat-cleaner-2.0.0.tgz`（或本地执行 `npm pack` 打包）：
+
+1. 打开 DeepSeek Harness，进入左侧 **Plugins** → **Add plugin**；
+2. 粘贴 `dsh-chat-cleaner-2.0.0.tgz` 的绝对路径（或解压后的文件夹绝对路径）并确认安装；
+3. **完全退出并重启一次 DeepSeek Harness** 以加载 Host 端接口（仅刷新页面只会重载前端 UI）。
+
+### 方式三：手动安装到 `$DSH_HOME`
+
+```bash
+# 1. 将本仓库放到 ~/.dsh/plugins/dsh-chat-cleaner
 # 2. 在 ~/.dsh/profiles/desktop/node_modules/ 下创建指向该目录的软链接 / Junction
 # 3. 在 ~/.dsh/profiles/desktop/package.json 中添加依赖与 dsh.profile.bundles:
-#      "dependencies": { "dsh-session-manager": "file:../../plugins/dsh-session-manager" }
-#      "dsh": { "profile": { "bundles": [..., "dsh-session-manager"] } }
+#      "dependencies": { "dsh-chat-cleaner": "file:../../plugins/dsh-chat-cleaner" }
+#      "dsh": { "profile": { "bundles": [..., "dsh-chat-cleaner"] } }
 # 4. 完全重启 DeepSeek Harness
 ```
 
@@ -67,7 +73,7 @@
 
 ## 安全与删除语义
 
-- **仅允许本机回环访问**：Host 端点 `POST /x-session-manager/api` 拒绝跨域请求。
+- **仅允许本机回环访问**：Host 端点 `POST /x-chat-cleaner/api` 拒绝跨域请求。
 - **安全目录校验**：仅当会话目录内全部文件均为规范的 `session*.jsonl[.zstd]` 日志时才执行物理删除。
 - **同步清理缓存与索引**：同步移除 `$DSH_HOME/storages/session_projcache/sessions/<id>.json`，并通过 `workspaceRegistry` 更新账目，不直接手改 `workspace.json`。
 - **保护运行中会话**：仍在 Host 内存或运行中的会话自动跳过。
@@ -78,10 +84,10 @@
 ## 目录结构
 
 ```text
-dsh-session-manager/
+dsh-chat-cleaner/
 ├── client.js          # 前端 UI（React，挂载于 conversation.session.header.utilities & shell.overlay）
 ├── lib/
-│   ├── host.js        # Host 端插件入口与 POST /x-session-manager/api 控制器
+│   ├── host.js        # Host 端插件入口与 POST /x-chat-cleaner/api 控制器
 │   └── core.js        # 磁盘会话扫描、zstd 帧头尾快速解析与元数据缓存
 ├── cordis.patch.yml   # Cordis bundle 注入配置
 ├── locale/            # 中/英文插件元信息

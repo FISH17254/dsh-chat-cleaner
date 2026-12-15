@@ -1,5 +1,5 @@
 /**
- * dsh-session-manager — 浏览器半（v6 · 现代双栏重构版）。
+ * dsh-chat-cleaner — 浏览器半（v2.0 · 现代双栏重构版）。
  *
  * 彻底告别传统堆叠表格风，采用 Linear / macOS 风格双栏主从布局：
  *   - 左侧导航栏：总存储分布条 + 智能视图（全部 / 待清理 / 已归档 / 子代理）+ 工作区列表 + 孤儿/未归类
@@ -10,13 +10,13 @@
  *       3. 删除父会话时自动连带清理名下所有子代理，杜绝再次残留孤儿子代理
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-session-manager',
+  id: 'dsh-chat-cleaner',
   factory(require) {
     const React = require('react')
     const h = React.createElement
     const { useState, useEffect, useCallback, useMemo } = React
 
-    const API = '/x-session-manager/api'
+    const API = '/x-chat-cleaner/api'
 
     const WS_COLORS = [
       '#3b82f6', // 蓝
@@ -1235,7 +1235,7 @@ window.__ModuleLoader__.load({
       )
     }
 
-    const OPEN_EVENT = 'dsh-session-manager:open'
+    const OPEN_EVENT = 'dsh-chat-cleaner:open'
     function requestOpen() {
       try { window.dispatchEvent(new Event(OPEN_EVENT)) } catch {}
     }
@@ -1277,12 +1277,12 @@ window.__ModuleLoader__.load({
         const Overlay = () => h(OverlayHost, { refreshSessions })
         ctx.slots.inject('shell.overlay', () => ctx.slots.register({
           name: 'shell.overlay',
-          id: 'dsh-session-manager',
+          id: 'dsh-chat-cleaner',
           order: 60,
         }, Overlay))
         ctx.slots.inject('conversation.session.header.utilities', () => ctx.slots.register({
           name: 'conversation.session.header.utilities',
-          id: 'session-manager',
+          id: 'chat-cleaner',
           order: 500,
         }, HeaderButton))
       },

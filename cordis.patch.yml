@@ -1,4 +1,4 @@
 - insert:
-    - id: dsh-session-manager
-      name: dsh-session-manager
+    - id: dsh-chat-cleaner
+      name: dsh-chat-cleaner
       inject: [webServer, workspaceRegistry]
